@@ -4,13 +4,6 @@ import numpy as np
 import matplotlib.pyplot as plt
 from tensorflow.keras.models import load_model
 
-
-import json
-import cv2
-import numpy as np
-import matplotlib.pyplot as plt
-from tensorflow.keras.models import load_model
-
 def cargar_modelo(file_data, file_clases, file_modelo):
     # Cargar los dtos, el modelo y las clases
     with open(file_data) as f:
@@ -66,6 +59,8 @@ def visualizar_resultados(img, anotaciones, preds, probs, nombres):
         pts = cv2.boxPoints(((col, row), (w, h), -np.degrees(phi))).astype(int)
         color = (0, 255, 0) if ok else (0, 0, 255)
         cv2.polylines(img_resultado, [pts], True, color, 4)
+        cv2.putText(img_resultado, pred, (int(col - w / 2), max(15, int(row - h / 2) - 5)),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2)
 
     plt.figure(figsize=(12, 9))
     plt.imshow(cv2.cvtColor(img_resultado, cv2.COLOR_BGR2RGB))
